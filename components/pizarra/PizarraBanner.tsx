@@ -1,5 +1,5 @@
 // components/pizarra/PizarraBanner.tsx
-// Banner fijo arriba del toolbar inferior con los precios de pizarra
+// Banner fijo bajo el header con los precios de pizarra
 // desplazándose. Al tocarlo abre el detalle (PizarraDetalleModal).
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -80,7 +80,7 @@ export const PizarraBanner: React.FC = () => {
           )}
         </View>
 
-        <Ionicons name="chevron-up" size={16} color={COLORS.textOnDarkMuted} style={styles.chevron} />
+        <Ionicons name="chevron-down" size={16} color={COLORS.textOnDarkMuted} style={styles.chevron} />
       </Pressable>
 
       <PizarraDetalleModal
@@ -100,6 +100,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: ALTO,
     backgroundColor: COLORS.navy,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: COLORS.navyBorder,
   },
   label: {
     flexDirection: 'row',

@@ -15,8 +15,6 @@ import { PerfilScreen } from '../screens/PerfilScreen';
 import { MovimientosScreen } from '../screens/MovimientosScreen';
 import { FacturasScreen, RemitosScreen } from '../screens/DocumentosPendientesScreen';
 import { CosechasScreen } from '../screens/CosechasScreen';
-import { PizarraBanner } from '../components/pizarra/PizarraBanner';
-
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
@@ -31,14 +29,10 @@ const MainAppShell: React.FC = () => (
       backBehavior="history"
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: COLORS.bg } }}
       tabBar={(props) => (
-        <View>
-          {/* Banner de precios de pizarra, fijo sobre el toolbar inferior */}
-          <PizarraBanner />
-          <BottomTabBar
-            activeTab={tabActiva(props.state.routeNames[props.state.index])}
-            onTabSelect={(tab) => props.navigation.navigate(tab)}
-          />
-        </View>
+        <BottomTabBar
+          activeTab={tabActiva(props.state.routeNames[props.state.index])}
+          onTabSelect={(tab) => props.navigation.navigate(tab)}
+        />
       )}
     >
       <Tab.Screen name="resumen" component={EstadoCuentaContent} />

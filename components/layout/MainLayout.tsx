@@ -12,6 +12,7 @@ import { AccountSelectorModal } from '../account/AccountSelectorModal';
 import { AuthService } from '../../services/authService';
 import { Button, IconBadge } from '../ui';
 import { iniciales } from '../../utils/formatters';
+import { PizarraBanner } from '../pizarra/PizarraBanner';
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -109,6 +110,9 @@ const MainLayoutContent: React.FC<MainLayoutProps> = ({ children }) => {
           </Pressable>
         </View>
       </View>
+
+      {/* Banner de precios de pizarra, fijo bajo el header */}
+      <PizarraBanner />
 
       {/* Modal selector de sujeto */}
       <AccountSelectorModal
